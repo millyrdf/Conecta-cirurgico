@@ -132,9 +132,16 @@ const formEdicao =
 const mensagemEdicao =
     document.getElementById("mensagemEdicao");
 
-const cancelarEdicao =
-    document.getElementById("cancelarEdicao");
+const filtroCidade =
+    document.getElementById("filtroCidade");
 
+const filtroEspecialidade =
+    document.getElementById("filtroEspecialidade");
+
+const limparFiltros =
+    document.getElementById("limparFiltros");
+
+let instrumentadoresCarregados = [];
 
 // LISTAR INSTRUMENTADORES
 
@@ -151,6 +158,8 @@ async function carregarInstrumentadores() {
 
         const instrumentadores =
             await listarInstrumentadores();
+            instrumentadoresCarregados =
+    instrumentadores;
 
         listaInstrumentadores.innerHTML = "";
 
@@ -432,7 +441,97 @@ if (cancelarEdicao) {
     );
 }
 
+// FILTRAR INSTRUMENTADORES
 
+function aplicarFiltros() {
+
+    if (!listaInstrumentadores) {
+        return;
+    }
+
+    const cidade =
+        filtroCidade.value
+            .trim()
+            .toLowerCase();
+
+    const especialidade =
+        filtroEspecialidade.value;
+
+    const cards =
+        listaInstrumentadores.children;
+
+    let quantidadeVisivel = 0;
+
+    instrumentadoresCarregados.forEach(
+        function (instrumentador, indice) {
+
+            const correspondeCidade =
+                cidade === "" ||
+                instrumentador.cidade
+                    .toLowerCase()
+                    .includes(cidade);
+
+            const correspondeEspecialidade =
+                especialidade === "" ||
+                instrumentador.especialidade ===
+                    especialidade;
+
+            const mostrar =
+                correspondeCidade &&
+                correspondeEspecialidade;
+
+            cards[indice].hidden =
+                !mostrar;
+
+            if (mostrar) {
+                quantidadeVisivel++;
+            }
+        }
+    );
+
+    if (quantidadeVisivel === 0) {
+
+        statusInstrumentadores.textContent =
+            "Nenhum profissional encontrado com esses filtros.";
+
+    } else {
+
+        statusInstrumentadores.textContent = "";
+    }
+}
+
+
+// EVENTOS DOS FILTROS
+
+if (filtroCidade) {
+
+    filtroCidade.addEventListener(
+        "input",
+        aplicarFiltros
+    );
+}
+
+if (filtroEspecialidade) {
+
+    filtroEspecialidade.addEventListener(
+        "change",
+        aplicarFiltros
+    );
+}
+
+if (limparFiltros) {
+
+    limparFiltros.addEventListener(
+        "click",
+        function () {
+
+            filtroCidade.value = "";
+            filtroEspecialidade.value = "";
+
+            aplicarFiltros();
+        }
+    );
+}
 // CARREGAR LISTA AO ABRIR A PÁGINA
 
 carregarInstrumentadores();

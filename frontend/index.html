@@ -85,12 +85,41 @@
                 na plataforma.
             </p>
 
-            <p id="statusInstrumentadores">
-                Carregando instrumentadores...
-            </p>
+           <div class="filtros-profissionais">
 
-            <div id="listaInstrumentadores">
-            </div>
+    <input
+        type="text"
+        id="filtroCidade"
+        placeholder="Buscar por cidade"
+    >
+
+    <select id="filtroEspecialidade">
+        <option value="">
+            Todas as especialidades
+        </option>
+        <option>Cardiologia</option>
+        <option>Urologia</option>
+        <option>Ortopedia</option>
+        <option>Neurocirurgia</option>
+        <option>Cirurgia geral</option>
+        <option>Cirurgia vascular</option>
+    </select>
+
+    <button
+        type="button"
+        id="limparFiltros"
+    >
+        Limpar filtros
+    </button>
+
+</div>
+
+<p id="statusInstrumentadores">
+    Carregando instrumentadores...
+</p>
+
+<div id="listaInstrumentadores">
+</div>
 
                 </section>
 
