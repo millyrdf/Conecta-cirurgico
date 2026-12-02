@@ -13,7 +13,7 @@ const formularioInstrumentador =
     document.getElementById("instrumentador");
 
 
-// MOSTRAR FORMULÁRIO DE MÉDICO
+// MOSTRAR CADASTRO DE MÉDICO
 
 if (escolherMedico) {
 
@@ -34,7 +34,7 @@ if (escolherMedico) {
 }
 
 
-// MOSTRAR FORMULÁRIO DE INSTRUMENTADOR
+// MOSTRAR CADASTRO DE INSTRUMENTADOR
 
 if (escolherInstrumentador) {
 
@@ -115,7 +115,7 @@ if (formInstrumentador) {
 }
 
 
-// LISTAR INSTRUMENTADORES
+// ELEMENTOS DA PÁGINA INICIAL
 
 const listaInstrumentadores =
     document.getElementById("listaInstrumentadores");
@@ -123,6 +123,20 @@ const listaInstrumentadores =
 const statusInstrumentadores =
     document.getElementById("statusInstrumentadores");
 
+const secaoEdicao =
+    document.getElementById("edicaoInstrumentador");
+
+const formEdicao =
+    document.getElementById("formEdicao");
+
+const mensagemEdicao =
+    document.getElementById("mensagemEdicao");
+
+const cancelarEdicao =
+    document.getElementById("cancelarEdicao");
+
+
+// LISTAR INSTRUMENTADORES
 
 async function carregarInstrumentadores() {
 
@@ -151,7 +165,7 @@ async function carregarInstrumentadores() {
         statusInstrumentadores.textContent = "";
 
 
-        // CRIAR OS CARDS
+        // CRIAR CARDS
 
         instrumentadores.forEach(
             function (instrumentador) {
@@ -164,9 +178,12 @@ async function carregarInstrumentadores() {
                 );
 
                 card.innerHTML = `
-                    <h3>
-                        ${instrumentador.nome}
-                    </h3>
+                    <h3>${instrumentador.nome}</h3>
+
+                    <p>
+                        <strong>Formação:</strong>
+                        ${instrumentador.formacao}
+                    </p>
 
                     <p>
                         <strong>Especialidade:</strong>
@@ -217,7 +234,7 @@ async function carregarInstrumentadores() {
 
                 botao.addEventListener(
                     "click",
-                    async function () {
+                    function () {
 
                         const id =
                             botao.dataset.id;
@@ -231,44 +248,9 @@ async function carregarInstrumentadores() {
                                 }
                             );
 
-                        const novaCidade =
-                            prompt(
-                                "Digite a nova cidade:",
-                                instrumentador.cidade
-                            );
-
-                        if (novaCidade === null) {
-                            return;
-                        }
-
-                        if (
-                            novaCidade.trim() === ""
-                        ) {
-
-                            alert(
-                                "A cidade não pode ficar vazia."
-                            );
-
-                            return;
-                        }
-
-                        try {
-
-                            await atualizarInstrumentador(
-                                id,
-                                {
-                                    cidade:
-                                        novaCidade.trim()
-                                }
-                            );
-
-                            await carregarInstrumentadores();
-
-                        } catch (erro) {
-
-                            statusInstrumentadores.textContent =
-                                `Erro: ${erro.message}`;
-                        }
+                        abrirFormularioEdicao(
+                            instrumentador
+                        );
                     }
                 );
             }
@@ -326,5 +308,131 @@ async function carregarInstrumentadores() {
     }
 }
 
+
+// ABRIR FORMULÁRIO DE EDIÇÃO
+
+function abrirFormularioEdicao(instrumentador) {
+
+    if (!secaoEdicao) {
+        return;
+    }
+
+    document.getElementById("editarId").value =
+        instrumentador.id;
+
+    document.getElementById("editarNome").value =
+        instrumentador.nome;
+
+    document.getElementById("editarEmail").value =
+        instrumentador.email;
+
+    document.getElementById("editarFormacao").value =
+        instrumentador.formacao;
+
+    document.getElementById("editarEspecialidade").value =
+        instrumentador.especialidade;
+
+    document.getElementById("editarExperiencia").value =
+        instrumentador.experiencia;
+
+    document.getElementById("editarCidade").value =
+        instrumentador.cidade;
+
+    mensagemEdicao.textContent = "";
+
+    secaoEdicao.hidden = false;
+
+    secaoEdicao.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// SALVAR EDIÇÃO
+
+if (formEdicao) {
+
+    formEdicao.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            mensagemEdicao.textContent =
+                "Salvando alterações...";
+
+            const id =
+                document.getElementById("editarId").value;
+
+            const dados = {
+
+                nome:
+                    document.getElementById("editarNome").value,
+
+                email:
+                    document.getElementById("editarEmail").value,
+
+                formacao:
+                    document.getElementById("editarFormacao").value,
+
+                especialidade:
+                    document.getElementById(
+                        "editarEspecialidade"
+                    ).value,
+
+                experiencia:
+                    document.getElementById(
+                        "editarExperiencia"
+                    ).value,
+
+                cidade:
+                    document.getElementById("editarCidade").value
+            };
+
+            try {
+
+                await atualizarInstrumentador(
+                    id,
+                    dados
+                );
+
+                mensagemEdicao.textContent =
+                    "Alterações salvas com sucesso!";
+
+                await carregarInstrumentadores();
+
+                setTimeout(function () {
+
+                    secaoEdicao.hidden = true;
+
+                }, 800);
+
+            } catch (erro) {
+
+                mensagemEdicao.textContent =
+                    erro.message;
+            }
+        }
+    );
+}
+
+
+// CANCELAR EDIÇÃO
+
+if (cancelarEdicao) {
+
+    cancelarEdicao.addEventListener(
+        "click",
+        function () {
+
+            secaoEdicao.hidden = true;
+
+            mensagemEdicao.textContent = "";
+        }
+    );
+}
+
+
+// CARREGAR LISTA AO ABRIR A PÁGINA
 
 carregarInstrumentadores();

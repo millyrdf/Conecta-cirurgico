@@ -92,6 +92,106 @@
             <div id="listaInstrumentadores">
             </div>
 
+                </section>
+
+        <section id="edicaoInstrumentador" hidden>
+
+            <h2>Editar Instrumentador</h2>
+
+            <form id="formEdicao">
+
+                <input
+                    type="hidden"
+                    id="editarId"
+                >
+
+                <label for="editarNome">
+                    Nome completo
+                </label>
+
+                <input
+                    type="text"
+                    id="editarNome"
+                    required
+                >
+
+                <label for="editarEmail">
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="editarEmail"
+                    required
+                >
+
+                <label for="editarFormacao">
+                    Formação profissional
+                </label>
+
+                <input
+                    type="text"
+                    id="editarFormacao"
+                    required
+                >
+
+                <label for="editarEspecialidade">
+                    Especialidade
+                </label>
+
+                <select
+                    id="editarEspecialidade"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option>Cardiologia</option>
+                    <option>Urologia</option>
+                    <option>Ortopedia</option>
+                    <option>Neurocirurgia</option>
+                    <option>Cirurgia geral</option>
+                    <option>Cirurgia vascular</option>
+                </select>
+
+                <label for="editarExperiencia">
+                    Experiência profissional
+                </label>
+
+                <select
+                    id="editarExperiencia"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option>Sem experiência</option>
+                    <option>Até 2 anos</option>
+                    <option>De 2 a 5 anos</option>
+                    <option>Mais de 5 anos</option>
+                </select>
+
+                <label for="editarCidade">
+                    Cidade
+                </label>
+
+                <input
+                    type="text"
+                    id="editarCidade"
+                    required
+                >
+
+                <button type="submit">
+                    Salvar alterações
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelarEdicao"
+                >
+                    Cancelar
+                </button>
+
+                <p id="mensagemEdicao"></p>
+
+            </form>
+
         </section>
 
         <section id="cadastro">
