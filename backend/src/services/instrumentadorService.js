@@ -31,7 +31,18 @@ async function criar(dados) {
             throw erro;
         }
     }
+const emailValido =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+if (!emailValido.test(dados.email)) {
+
+    const erro = new Error(
+        "Informe um e-mail válido."
+    );
+
+    erro.status = 400;
+    throw erro;
+}
     const novoInstrumentador = {
         nome: dados.nome.trim(),
         email: dados.email.trim(),
@@ -70,7 +81,21 @@ async function atualizar(id, dados) {
             throw erro;
         }
     }
+if (dados.email !== undefined) {
 
+    const emailValido =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailValido.test(dados.email)) {
+
+        const erro = new Error(
+            "Informe um e-mail válido."
+        );
+
+        erro.status = 400;
+        throw erro;
+    }
+}
     const instrumentadorAtual =
         await instrumentadorRepository.buscarPorId(id);
 
