@@ -15,43 +15,41 @@ const formularioInstrumentador =
 
 // MOSTRAR CADASTRO DE MÉDICO
 
-if (escolherMedico) {
+if (escolherMedico && formularioMedico && formularioInstrumentador) {
 
-    escolherMedico.addEventListener(
-        "click",
-        function (event) {
+    escolherMedico.addEventListener("click", function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            formularioMedico.hidden = false;
-            formularioInstrumentador.hidden = true;
+        formularioMedico.hidden = false;
+        formularioInstrumentador.hidden = true;
 
-            formularioMedico.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    );
+        formularioMedico.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
 }
 
 
 // MOSTRAR CADASTRO DE INSTRUMENTADOR
 
-if (escolherInstrumentador) {
+if (
+    escolherInstrumentador &&
+    formularioMedico &&
+    formularioInstrumentador
+) {
 
-    escolherInstrumentador.addEventListener(
-        "click",
-        function (event) {
+    escolherInstrumentador.addEventListener("click", function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            formularioInstrumentador.hidden = false;
-            formularioMedico.hidden = true;
+        formularioInstrumentador.hidden = false;
+        formularioMedico.hidden = true;
 
-            formularioInstrumentador.scrollIntoView({
-                behavior: "smooth"
-            });
-        }
-    );
+        formularioInstrumentador.scrollIntoView({
+            behavior: "smooth"
+        });
+    });
 }
 
 
@@ -63,7 +61,7 @@ const formInstrumentador =
 const mensagemCadastro =
     document.getElementById("mensagemCadastro");
 
-if (formInstrumentador) {
+if (formInstrumentador && mensagemCadastro) {
 
     formInstrumentador.addEventListener(
         "submit",
@@ -75,7 +73,6 @@ if (formInstrumentador) {
                 "Cadastrando...";
 
             const dados = {
-
                 nome:
                     document.getElementById("nome").value,
 
@@ -132,6 +129,9 @@ const formEdicao =
 const mensagemEdicao =
     document.getElementById("mensagemEdicao");
 
+const cancelarEdicao =
+    document.getElementById("cancelarEdicao");
+
 const filtroCidade =
     document.getElementById("filtroCidade");
 
@@ -143,11 +143,12 @@ const limparFiltros =
 
 let instrumentadoresCarregados = [];
 
+
 // LISTAR INSTRUMENTADORES
 
 async function carregarInstrumentadores() {
 
-    if (!listaInstrumentadores) {
+    if (!listaInstrumentadores || !statusInstrumentadores) {
         return;
     }
 
@@ -158,8 +159,9 @@ async function carregarInstrumentadores() {
 
         const instrumentadores =
             await listarInstrumentadores();
-            instrumentadoresCarregados =
-    instrumentadores;
+
+        instrumentadoresCarregados =
+            instrumentadores;
 
         listaInstrumentadores.innerHTML = "";
 
@@ -176,59 +178,57 @@ async function carregarInstrumentadores() {
 
         // CRIAR CARDS
 
-        instrumentadores.forEach(
-            function (instrumentador) {
+        instrumentadores.forEach(function (instrumentador) {
 
-                const card =
-                    document.createElement("div");
+            const card =
+                document.createElement("div");
 
-                card.classList.add(
-                    "card-profissional"
-                );
+            card.classList.add(
+                "card-profissional"
+            );
 
-                card.innerHTML = `
-                    <h3>${instrumentador.nome}</h3>
+            card.innerHTML = `
+                <h3>${instrumentador.nome}</h3>
 
-                    <p>
-                        <strong>Formação:</strong>
-                        ${instrumentador.formacao}
-                    </p>
+                <p>
+                    <strong>Formação:</strong>
+                    ${instrumentador.formacao}
+                </p>
 
-                    <p>
-                        <strong>Especialidade:</strong>
-                        ${instrumentador.especialidade}
-                    </p>
+                <p>
+                    <strong>Especialidade:</strong>
+                    ${instrumentador.especialidade}
+                </p>
 
-                    <p>
-                        <strong>Experiência:</strong>
-                        ${instrumentador.experiencia}
-                    </p>
+                <p>
+                    <strong>Experiência:</strong>
+                    ${instrumentador.experiencia}
+                </p>
 
-                    <p>
-                        <strong>Cidade:</strong>
-                        ${instrumentador.cidade}
-                    </p>
+                <p>
+                    <strong>Cidade:</strong>
+                    ${instrumentador.cidade}
+                </p>
 
-                    <button
-                        class="botao-editar"
-                        data-id="${instrumentador.id}"
-                    >
-                        Editar
-                    </button>
+                <button
+                    class="botao-editar"
+                    data-id="${instrumentador.id}"
+                >
+                    Editar
+                </button>
 
-                    <button
-                        class="botao-excluir"
-                        data-id="${instrumentador.id}"
-                    >
-                        Excluir
-                    </button>
-                `;
+                <button
+                    class="botao-excluir"
+                    data-id="${instrumentador.id}"
+                >
+                    Excluir
+                </button>
+            `;
 
-                listaInstrumentadores.appendChild(
-                    card
-                );
-            }
-        );
+            listaInstrumentadores.appendChild(
+                card
+            );
+        });
 
 
         // BOTÕES EDITAR
@@ -238,32 +238,32 @@ async function carregarInstrumentadores() {
                 ".botao-editar"
             );
 
-        botoesEditar.forEach(
-            function (botao) {
+        botoesEditar.forEach(function (botao) {
 
-                botao.addEventListener(
-                    "click",
-                    function () {
+            botao.addEventListener(
+                "click",
+                function () {
 
-                        const id =
-                            botao.dataset.id;
+                    const id =
+                        botao.dataset.id;
 
-                        const instrumentador =
-                            instrumentadores.find(
-                                function (item) {
+                    const instrumentador =
+                        instrumentadores.find(
+                            function (item) {
 
-                                    return String(item.id) ===
-                                        String(id);
-                                }
-                            );
+                                return String(item.id) ===
+                                    String(id);
+                            }
+                        );
 
+                    if (instrumentador) {
                         abrirFormularioEdicao(
                             instrumentador
                         );
                     }
-                );
-            }
-        );
+                }
+            );
+        });
 
 
         // BOTÕES EXCLUIR
@@ -273,42 +273,40 @@ async function carregarInstrumentadores() {
                 ".botao-excluir"
             );
 
-        botoesExcluir.forEach(
-            function (botao) {
+        botoesExcluir.forEach(function (botao) {
 
-                botao.addEventListener(
-                    "click",
-                    async function () {
+            botao.addEventListener(
+                "click",
+                async function () {
 
-                        const id =
-                            botao.dataset.id;
+                    const id =
+                        botao.dataset.id;
 
-                        const confirmar =
-                            confirm(
-                                "Deseja realmente excluir este instrumentador?"
-                            );
+                    const confirmar =
+                        confirm(
+                            "Deseja realmente excluir este instrumentador?"
+                        );
 
-                        if (!confirmar) {
-                            return;
-                        }
-
-                        try {
-
-                            await removerInstrumentador(
-                                id
-                            );
-
-                            await carregarInstrumentadores();
-
-                        } catch (erro) {
-
-                            statusInstrumentadores.textContent =
-                                `Erro: ${erro.message}`;
-                        }
+                    if (!confirmar) {
+                        return;
                     }
-                );
-            }
-        );
+
+                    try {
+
+                        await removerInstrumentador(id);
+
+                        await carregarInstrumentadores();
+
+                    } catch (erro) {
+
+                        statusInstrumentadores.textContent =
+                            `Erro: ${erro.message}`;
+                    }
+                }
+            );
+        });
+
+        aplicarFiltros();
 
     } catch (erro) {
 
@@ -322,7 +320,11 @@ async function carregarInstrumentadores() {
 
 function abrirFormularioEdicao(instrumentador) {
 
-    if (!secaoEdicao) {
+    if (
+        !secaoEdicao ||
+        !formEdicao ||
+        !mensagemEdicao
+    ) {
         return;
     }
 
@@ -359,7 +361,7 @@ function abrirFormularioEdicao(instrumentador) {
 
 // SALVAR EDIÇÃO
 
-if (formEdicao) {
+if (formEdicao && mensagemEdicao) {
 
     formEdicao.addEventListener(
         "submit",
@@ -395,7 +397,9 @@ if (formEdicao) {
                     ).value,
 
                 cidade:
-                    document.getElementById("editarCidade").value
+                    document.getElementById(
+                        "editarCidade"
+                    ).value
             };
 
             try {
@@ -428,7 +432,11 @@ if (formEdicao) {
 
 // CANCELAR EDIÇÃO
 
-if (cancelarEdicao) {
+if (
+    cancelarEdicao &&
+    secaoEdicao &&
+    mensagemEdicao
+) {
 
     cancelarEdicao.addEventListener(
         "click",
@@ -441,11 +449,17 @@ if (cancelarEdicao) {
     );
 }
 
+
 // FILTRAR INSTRUMENTADORES
 
 function aplicarFiltros() {
 
-    if (!listaInstrumentadores) {
+    if (
+        !listaInstrumentadores ||
+        !statusInstrumentadores ||
+        !filtroCidade ||
+        !filtroEspecialidade
+    ) {
         return;
     }
 
@@ -480,8 +494,10 @@ function aplicarFiltros() {
                 correspondeCidade &&
                 correspondeEspecialidade;
 
-            cards[indice].hidden =
-                !mostrar;
+            if (cards[indice]) {
+                cards[indice].hidden =
+                    !mostrar;
+            }
 
             if (mostrar) {
                 quantidadeVisivel++;
@@ -489,12 +505,17 @@ function aplicarFiltros() {
         }
     );
 
-    if (quantidadeVisivel === 0) {
+    if (
+        instrumentadoresCarregados.length > 0 &&
+        quantidadeVisivel === 0
+    ) {
 
         statusInstrumentadores.textContent =
             "Nenhum profissional encontrado com esses filtros.";
 
-    } else {
+    } else if (
+        instrumentadoresCarregados.length > 0
+    ) {
 
         statusInstrumentadores.textContent = "";
     }
@@ -519,7 +540,11 @@ if (filtroEspecialidade) {
     );
 }
 
-if (limparFiltros) {
+if (
+    limparFiltros &&
+    filtroCidade &&
+    filtroEspecialidade
+) {
 
     limparFiltros.addEventListener(
         "click",
@@ -532,6 +557,8 @@ if (limparFiltros) {
         }
     );
 }
+
+
 // CARREGAR LISTA AO ABRIR A PÁGINA
 
 carregarInstrumentadores();

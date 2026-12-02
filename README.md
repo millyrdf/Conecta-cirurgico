@@ -4,6 +4,10 @@ O Conecta Cirúrgico é uma aplicação web criada para aproximar médicos e ins
 
 O projeto foi desenvolvido como trabalho final do curso de programação, utilizando frontend em HTML, CSS e JavaScript e backend em Node.js, Express e SQLite.
 
+## Demonstração
+
+![Tela do Conecta Cirúrgico](docs/conecta-cirurgico.png)
+
 ## Funcionalidades
 
 - Cadastro de instrumentadores cirúrgicos
