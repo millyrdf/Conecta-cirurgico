@@ -226,3 +226,103 @@ form button {
         grid-template-columns: 1fr;
     }
 }
+/* LISTA DE PROFISSIONAIS */
+
+#profissionais {
+    background-color: #ffffff;
+}
+
+.filtros-profissionais {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.filtros-profissionais input,
+.filtros-profissionais select {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid #ccd5da;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.filtros-profissionais button {
+    margin-top: 0;
+}
+
+#listaInstrumentadores {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-profissional {
+    background-color: #f8fbfc;
+    border: 1px solid #dcebef;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px
+        rgba(0, 0, 0, 0.08);
+}
+
+.card-profissional h3 {
+    color: #123b4a;
+    margin-bottom: 15px;
+}
+
+.card-profissional p {
+    margin-bottom: 8px;
+}
+
+.card-profissional button {
+    margin-right: 8px;
+}
+
+.botao-editar {
+    background-color: #16877c;
+}
+
+.botao-excluir {
+    background-color: #b84242;
+}
+
+.botao-excluir:hover {
+    background-color: #913535;
+}
+
+
+/* FORMULÁRIO DE EDIÇÃO */
+
+#edicaoInstrumentador {
+    background-color: #eef5f6;
+}
+
+#mensagemEdicao,
+#mensagemCadastro {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* RESPONSIVIDADE DOS FILTROS */
+
+@media (max-width: 600px) {
+
+    .filtros-profissionais {
+        flex-direction: column;
+    }
+
+    .filtros-profissionais input,
+    .filtros-profissionais select {
+        width: 100%;
+    }
+
+    .filtros-profissionais button {
+        width: 100%;
+    }
+}
