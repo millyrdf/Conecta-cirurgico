@@ -74,6 +74,12 @@ async function atualizar(req, res) {
 
     } catch (erro) {
 
+        if (erro.status === 400) {
+            return res.status(400).json({
+                mensagem: erro.message
+            });
+        }
+
         if (erro.status === 404) {
             return res.status(404).json({
                 mensagem: erro.message
@@ -101,6 +107,12 @@ async function remover(req, res) {
         return res.status(204).send();
 
     } catch (erro) {
+
+        if (erro.status === 400) {
+    return res.status(400).json({
+        mensagem: erro.message
+    });
+}
 
         if (erro.status === 404) {
             return res.status(404).json({

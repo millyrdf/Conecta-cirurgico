@@ -47,6 +47,30 @@ async function criar(dados) {
 }
 async function atualizar(id, dados) {
 
+        const camposPermitidos = [
+        "nome",
+        "email",
+        "formacao",
+        "especialidade",
+        "experiencia",
+        "cidade"
+    ];
+
+    for (const campo of camposPermitidos) {
+
+        if (
+            dados[campo] !== undefined &&
+            String(dados[campo]).trim() === ""
+        ) {
+            const erro = new Error(
+                `O campo ${campo} não pode ficar vazio.`
+            );
+
+            erro.status = 400;
+            throw erro;
+        }
+    }
+
     const instrumentadorAtual =
         await instrumentadorRepository.buscarPorId(id);
 
