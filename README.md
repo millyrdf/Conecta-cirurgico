@@ -255,4 +255,4 @@ As mensagens de validação retornadas pela API também são apresentadas ao usu
 
 ## Autor
 
-Projeto desenvolvido por Leandro Araujo como trabalho final do curso de programação.
+Projeto desenvolvido por Emilly Araujo como trabalho final do curso de programação.
