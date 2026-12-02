@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | Conecta Cirúrgico</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Conecta Cirúrgico</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="index.html#sobre">Sobre</a>
+            <a href="index.html#especialidades">
+                Especialidades
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="cadastro">
+
+            <h2>Faça seu cadastro</h2>
+
+            <p>Escolha seu perfil profissional:</p>
+
+            <div class="opcoes-cadastro">
+
+                <a href="#" id="escolherMedico"
+                    class="card-cadastro">
+
+                    <h3>Sou médico</h3>
+
+                    <p>
+                        Quero encontrar instrumentadores.
+                    </p>
+                </a>
+
+                <a href="#" id="escolherInstrumentador"
+                    class="card-cadastro">
+
+                    <h3>Sou instrumentador</h3>
+
+                    <p>
+                        Quero encontrar médicos.
+                    </p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section id="medico" hidden>
+
+            <h2>Cadastro de Médico</h2>
+
+            <p>
+                O cadastro de médicos será implementado
+                em uma próxima versão.
+            </p>
+
+        </section>
+
+        <section id="instrumentador" hidden>
+
+            <h2>Cadastro de Instrumentador</h2>
+
+            <form id="formInstrumentador">
+
+                <label for="nome">Nome completo</label>
+                <input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    required
+                >
+
+                <label for="email">E-mail</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                >
+
+                <label for="formacao">
+                    Formação profissional
+                </label>
+
+                <input
+                    id="formacao"
+                    name="formacao"
+                    type="text"
+                    required
+                >
+
+                <label for="especialidade">
+                    Especialidade de atuação
+                </label>
+
+                <select
+                    id="especialidade"
+                    name="especialidade"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option>Cardiologia</option>
+                    <option>Urologia</option>
+                    <option>Ortopedia</option>
+                    <option>Neurocirurgia</option>
+                    <option>Cirurgia geral</option>
+                    <option>Cirurgia vascular</option>
+                </select>
+
+                <label for="experiencia">
+                    Experiência profissional
+                </label>
+
+                <select
+                    id="experiencia"
+                    name="experiencia"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option>Sem experiência</option>
+                    <option>Até 2 anos</option>
+                    <option>De 2 a 5 anos</option>
+                    <option>Mais de 5 anos</option>
+                </select>
+
+                <label for="cidade">Cidade</label>
+
+                <input
+                    id="cidade"
+                    name="cidade"
+                    type="text"
+                    required
+                >
+
+                <button type="submit">
+                    Cadastrar instrumentador
+                </button>
+
+                <p id="mensagemCadastro"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Conecta Cirúrgico © 2026</p>
+    </footer>
+
+    <script src="services/api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
